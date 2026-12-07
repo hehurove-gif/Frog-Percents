@@ -19,7 +19,7 @@ main[hidden]{display:none}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
 label{display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
 input[type=search]{padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
-.roster,.stages{display:flex;flex-wrap:wrap;gap:6px;max-height:230px;overflow:auto}
+.stages{display:flex;flex-wrap:wrap;gap:6px}
 .stages{max-height:none}
 .vs{font-size:1.4rem;font-weight:700}.vs span:first-child{color:var(--accent)}
 .stage{color:var(--mute)}
@@ -32,3 +32,11 @@ small{color:var(--mute);margin-left:4px}.blue,.blue{color:#4aa3ff}
 footer{text-align:center;color:var(--mute);font-size:.85rem;padding:24px 16px calc(24px + env(safe-area-inset-bottom,0))}
 footer p{margin:2px}
 @media(max-width:720px){main{grid-template-columns:1fr}}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;max-height:360px;overflow:auto;padding:2px}
+.roster button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-size:.68rem;line-height:1.15;text-align:center}
+.roster img,.roster i{width:48px;height:48px;object-fit:contain}
+.roster i{display:grid;place-items:center;border-radius:50%;background:var(--line);font-style:normal;font-weight:700;font-size:1rem;color:var(--mute)}
+.roster button.on{box-shadow:0 0 0 2px var(--accent)}
+.stages button:disabled{opacity:.35;cursor:not-allowed}
+.setup{display:inline-block;align-self:flex-start;background:var(--accent);color:#fff;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:600}
+.escape{display:flex;justify-content:space-between;gap:10px;color:var(--mute);padding:4px 4px 0;font-size:.9rem}.escape b{color:var(--text);text-align:right}

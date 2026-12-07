@@ -33,8 +33,9 @@
   <section class="panel result">
     <div class="vs"><span>Greninja</span> vs <span id="opp">—</span></div>
     <div class="stage" id="stageName">—</div>
+    <div class="setup">Dtilt → Up Smash</div>
     <div id="rows"></div>
-    <p id="demo" class="demo" hidden>⚠ Datos de ejemplo — aún no son porcentajes reales.</p>
+    <div id="escape" class="escape"></div>
   </section>
 </main>
 
@@ -42,15 +43,19 @@
   <button id="back">← Volver</button>
   <h2>¿Qué es frog.gg?</h2>
   <p>Herramienta para consultar a qué porcentaje Greninja puede matar a cada personaje en los escenarios legales de Super Smash Bros. Ultimate.</p>
-  <h2>¿Cómo leer los números?</h2>
-  <p>El rango <b>mín – máx</b> es la ventana de porcentaje en la que el setup mata. Los números entre <b>[corchetes]</b> son un mínimo optimizado; los <span class="blue">azules</span> muestran el cambio respecto a la base según la altura de plataformas y blast zone.</p>
-  <h2>¿Cómo afectan el rage y el staling?</h2>
-  <p>El rage reduce el mínimo del rango; el staling lo sube y lo ensancha. (Completar con datos propios del laboratorio.)</p>
+  <h2>¿Qué es Dtilt → Up Smash?</h2>
+  <p>El setup donde Greninja conecta Dtilt y sigue con Up Smash para matar. El rango <b>mín – máx</b> es la ventana de porcentaje en la que el Up Smash mata.</p>
+  <h2>Supuestos de los datos</h2>
+  <p>Sin stale, en Final Destination, sin DI en el Dtilt y con DI hacia afuera en el Up Smash.</p>
+  <h2>¿Cómo afecta el rage?</h2>
+  <p>El rage del propio Greninja baja el mínimo y el máximo de la ventana. Se muestran tres columnas: sin rage, 100% y 150%.</p>
+  <h2>¿Qué es la opción de escape?</h2>
+  <p>La forma en que el oponente puede salir del setup (salto, air dodge, etc.).</p>
 </section>
 
 <footer>
   <p>Proyecto sin fines de lucro, abierto y para la comunidad de SSBU.</p>
-  <p>Créditos: <i>añade aquí a quienes labearon los datos</i></p>
+  <p>Datos de Dtilt → Up Smash por <b>Apolotion</b>.</p>
 </footer>
 <script src="data.js"></script>
 <script src="app.js"></script>

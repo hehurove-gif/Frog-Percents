@@ -1,29 +1,16 @@
 // ====== DATOS ======
-// Para añadir datos reales: PERCENTS[escenario][oponente] = { setupId: [min, max, optimizado?] }
-const DEMO = true; // pon false cuando uses datos reales
+// Fuente: "Greninja Dtilt → Up Smash Kill Windows" por Apolotion.
+// Supuestos: sin stale, Final Destination, sin DI en Dtilt y DI hacia afuera en Up Smash.
+// Formato: [personaje, sin rage, 100% rage, 150% rage, opción de escape]
 
-const SKINS = [
-  { name: "Default", accent: "#2f63c4", alt: "#f4e46a" },
-  { name: "Rojo",    accent: "#c9302c", alt: "#f3d56b" },
-  { name: "Rosa",    accent: "#ff6fa8", alt: "#ffd0e0" },
-  { name: "Naranja", accent: "#f08a1a", alt: "#ffd95a" },
-  { name: "Morado",  accent: "#8a58b8", alt: "#86a95a" },
-  { name: "Verde",   accent: "#4f9040", alt: "#f0c92a" },
-  { name: "Gris",    accent: "#8a8a8a", alt: "#e0c0a8" },
-  { name: "Oscuro",  accent: "#6a3fa0", alt: "#8a8a8a" },
-];
+const SKINS = [{"name": "Default", "accent": "#2f63c4", "alt": "#f4e46a"}, {"name": "Rojo", "accent": "#c9302c", "alt": "#f3d56b"}, {"name": "Rosa", "accent": "#ff6fa8", "alt": "#ffd0e0"}, {"name": "Naranja", "accent": "#f08a1a", "alt": "#ffd95a"}, {"name": "Morado", "accent": "#8a58b8", "alt": "#86a95a"}, {"name": "Verde", "accent": "#4f9040", "alt": "#f0c92a"}, {"name": "Gris", "accent": "#8a8a8a", "alt": "#e0c0a8"}, {"name": "Oscuro", "accent": "#6a3fa0", "alt": "#8a8a8a"}];
 
-const STAGES = ["Battlefield", "Small Battlefield", "Final Destination",
-  "Pokémon Stadium 2", "Smashville", "Town and City", "Kalos Pokémon League"];
+const STAGES = ["Battlefield","Small Battlefield","Final Destination","Pokémon Stadium 2","Smashville","Town and City","Kalos Pokémon League"];
 
-// Setups de Greninja (ejemplos; reemplaza por los reales)
-const SETUPS = [
-  { id: "setup1", label: "Setup 1 (ejemplo)" },
-  { id: "setup2", label: "Setup 2 (ejemplo)" },
-];
+// Escenarios con datos (agrega más cuando los tengas)
+const DATA = {
+  "Final Destination": [["Banjo & Kazooie", "95-114", "87-102", "80-92", "Air dodge"], ["Bayonetta", "81-94", "73-83", "67-76", "Air dodge"], ["Bowser", "116-138", "106-124", "98-114", "Directional air dodge"], ["Bowser Jr.", "97-117", "88-104", "80-95", "Jump"], ["Byleth", "91-111", "83-99", "76-91", "Jump, Air dodge"], ["Captain Falcon", "96-117", "87-105", "80-96", "Jump, Directional air dodge"], ["Charizard", "103-118", "94-103", "87-96", "Down B"], ["Chrom", "90-114", "81-102", "75-94", "Jump, Air dodge"], ["Cloud", "92-115", "83-103", "77-94", "Jump, Air dodge"], ["Corrin", "90-113", "82-101", "76-91", "Jump, Air dodge"], ["Daisy", "85-101", "77-90", "71-83", "Float, Directional air dodge"], ["Dark Pit", "89-105", "81-95", "75-87", "Jump, Directional air dodge"], ["Dark Samus", "98-127", "88-114", "82-105", "Jump, Air dodge"], ["Diddy Kong", "86-105", "78-94", "72-86", "Jump, Air dodge"], ["Donkey Kong", "108-132", "98-119", "91-109", "Jump, Directional air dodge"], ["Dr. Mario", "91-105", "82-93", "76-85", "Air dodge"], ["Duck Hunt", "84-100", "76-89", "70-81", "Neutral B, Jump, Air dodge"], ["Falco", "81-95", "74-85", "68-77", "Jump, Air dodge"], ["Fox", "79-89", "71-81", "66-74", "Down B, Directional air dodge"], ["Ganondorf", "103-122", "93-110", "86-100", "Jump, Air dodge"], ["Greninja", "85-102", "77-91", "71-83", "Jump"], ["Hero", "92-117", "84-105", "78-96", "Jump, Air dodge"], ["Ice Climbers", "88-106", "80-96", "74-88", "Jump"], ["Ike", "96-121", "87-109", "81-100", "Jump, Air dodge"], ["Incineroar", "103-120", "93-107", "86-98", "Directional air dodge"], ["Inkling", "88-104", "79-94", "74-86", "Directional air dodge"], ["Isabelle", "85-102", "77-91", "71-84", "Jump, Air dodge"], ["Ivysaur", "90-109", "81-96", "75-88", "Down B, Air dodge"], ["Jigglypuff", "71-92", "64-82", "59-76", "Down B"], ["Joker", "88-96", "80-85", "74-77", "Jump"], ["Kazuya", "101-113", "92-101", "85-92", "Air dodge"], ["Ken", "96-122", "87-110", "81-101", "Down B, Jump, Air dodge"], ["King Dedede", "109-130", "99-116", "92-107", "Do nothing"], ["King K. Rool", "111-144", "101-133", "94-120", "Jump, Nair"], ["Kirby", "78-97", "70-84", "65-77", "Jump"], ["Link", "94-118", "86-105", "79-97", "Jump, Air dodge"], ["Little Mac", "84-103", "76-92", "71-84", "Jump, Air dodge"], ["Lucario", "87-107", "79-96", "73-88", "Jump, Air dodge"], ["Lucas", "89-109", "80-97", "74-89", "Jump, Directional air dodge"], ["Lucina", "86-110", "78-99", "72-91", "Jump, Air dodge"], ["Luigi", "90-100", "81-87", "75-80", "Down B"], ["Mario", "91-104", "82-93", "76-85", "Jump, Air dodge"], ["Marth", "86-110", "78-99", "72-91", "Jump, Air dodge"], ["Mega Man", "94-116", "85-105", "79-96", "Up B, Air dodge"], ["Meta Knight", "79-96", "72-87", "66-79", "Jump"], ["Mewtwo", "79-88", "71-78", "65-72", "Jump"], ["Mii Brawler", "88-103", "80-92", "74-84", "Air dodge"], ["Mii Gunner", "94-111", "86-98", "79-91", "Jump, Air dodge"], ["Mii Swordfighter", "91-109", "83-98", "77-89", "Jump, Air dodge"], ["Min Min", "96-123", "87-110", "80-101", "Jump, Air dodge"], ["Mr. Game & Watch", "76-91", "68-81", "63-74", "Up B"], ["Mythra", "87-97", "79-86", "74-79", "Jump, Air dodge"], ["Ness", "89-109", "80-97", "74-89", "Jump, Directional air dodge"], ["Olimar", "79-95", "71-85", "66-78", "Air dodge"], ["PAC-MAN", "88-103", "80-92", "74-84", "Air dodge"], ["Palutena", "86-97", "78-86", "72-78", "Directional air dodge"], ["Peach", "85-101", "77-90", "71-83", "Float, Directional air dodge"], ["Pichu", "68-83", "61-73", "56-67", "Air dodge"], ["Pikachu", "79-96", "71-85", "66-78", "Up B"], ["Piranha Plant", "101-119", "92-107", "85-98", "Jump, Air dodge"], ["Pit", "89-105", "81-95", "75-87", "Jump, Directional air dodge"], ["Pyra", "91-101", "82-92", "76-84", "Jump, Air dodge"], ["R.O.B.", "97-127", "88-114", "82-105", "Jump, Air dodge"], ["Richter", "97-120", "88-108", "81-99", "Jump, Air dodge"], ["Ridley", "96-122", "87-109", "81-100", "Jump"], ["Robin", "89-114", "81-102", "75-94", "Jump, Air dodge"], ["Rosalina & Luma", "80-91", "72-81", "67-73", "Jump"], ["Roy", "90-114", "81-102", "75-94", "Jump, Air dodge"], ["Ryu", "96-122", "87-110", "81-101", "Down B, Jump, Air dodge"], ["Samus", "98-127", "88-114", "82-105", "Jump, Air dodge"], ["Sephiroth", "79-87", "71-77", "66-70", "Jump, Air dodge"], ["Sheik", "78-95", "70-86", "65-78", "Jump, Air dodge"], ["Shulk", "90-116", "82-104", "76-97", "Jump, Air dodge"], ["Simon", "97-120", "88-108", "81-99", "Jump, Air dodge"], ["Snake", "96-121", "87-109", "80-99", "Neutral B, Jump, Directional air dodge"], ["Sonic", "84-96", "76-86", "70-79", "Jump"], ["Sora", "82-100", "74-89", "69-82", "Air dodge"], ["Squirtle", "77-88", "69-80", "64-71", "Down B"], ["Steve", "87-96", "79-85", "73-77", "Jump, Air dodge"], ["Terry", "98-122", "89-109", "83-100", "Jump, Air dodge"], ["Toon Link", "87-95", "78-84", "73-76", "Jump"], ["Villager", "88-107", "79-95", "74-87", "Jump, Air dodge"], ["Wario", "96-116", "87-104", "81-95", "Directional air dodge"], ["Wii Fit Trainer", "89-99", "81-88", "75-80", "Jump"], ["Wolf", "87-105", "79-94", "74-86", "Jump, Air dodge"], ["Yoshi", "94-112", "85-100", "79-92", "Jump"], ["Young Link", "85-107", "76-95", "71-88", "Jump, Air dodge"], ["Zelda", "82-92", "74-81", "69-74", "Neutral B, Jump"], ["Zero Suit Samus", "80-94", "72-83", "67-76", "Jump, Air dodge"]]
+};
 
-// Roster parcial: añade el resto de personajes
-const ROSTER = ["Mario","Donkey Kong","Link","Samus","Yoshi","Kirby","Fox","Pikachu",
-  "Captain Falcon","Ness","Bayonetta","Cloud","Joker","Sora","Greninja"];
-
-const PERCENTS = {}; // vacío = se generan valores de ejemplo si DEMO = true
+// Personajes con stock icon en assets/chars/<archivo>.png
+const ICONS = {"Banjo & Kazooie": "banjo-kazooie", "Bayonetta": "bayonetta", "Bowser": "bowser", "Byleth": "byleth", "Captain Falcon": "captain-falcon", "Charizard": "charizard", "Chrom": "chrom", "Cloud": "cloud", "Corrin": "corrin", "Daisy": "daisy", "Dark Pit": "dark-pit", "Dark Samus": "dark-samus", "Diddy Kong": "diddy-kong", "Donkey Kong": "donkey-kong", "Dr. Mario": "dr-mario", "Duck Hunt": "duck-hunt", "Falco": "falco", "Fox": "fox", "Ganondorf": "ganondorf", "Greninja": "greninja"};
