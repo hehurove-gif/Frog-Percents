@@ -1,0 +1,12 @@
+{
+  "name": "frog-percents",
+  "private": true,
+  "description": "Ventanas de kill de Greninja (Dtilt → Up Smash) en SSBU",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

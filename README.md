@@ -1,5 +1,17 @@
 # Frog-Percents 🐸
 Ventanas de kill de Greninja (Dtilt → Up Smash) en SSBU. Datos de Apolotion. Proyecto abierto y sin fines de lucro para la comunidad.
 
-- `data.js`: escenarios con datos (`DATA`), iconos (`ICONS`) y colores. Para añadir un escenario, agrega otra clave en `DATA` con filas `[personaje, sin rage, 100%, 150%, escape]`.
-- Publicar: GitHub → Settings → Pages → rama `main`, carpeta `/ (root)`.
+## Estructura
+- `public/`: el sitio estático (HTML, CSS, JS e iconos). Lo sirve Cloudflare Workers como *static assets*.
+- `public/data.js`: escenarios (`DATA`), iconos (`ICONS`) y colores. Para añadir un escenario, agrega otra clave en `DATA` con filas `[personaje, sin rage, 100%, 150%, escape]`.
+- `wrangler.jsonc`: configuración del Worker.
+
+## Desplegar en Cloudflare
+```
+npm install
+npx wrangler login
+npm run deploy
+```
+Probar en local: `npm run dev` (http://localhost:8787).
+
+Con Git: en el dashboard de Cloudflare → Workers & Pages → Create → Import a repository, y usa `npx wrangler deploy` como comando de deploy. El nombre del Worker (`name` en `wrangler.jsonc`) debe coincidir con el del proyecto.
