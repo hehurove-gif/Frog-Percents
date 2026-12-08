@@ -50,3 +50,4 @@ footer p{margin:2px}
 .card h3{margin:0 0 4px}.card p{margin:6px 0 0;color:var(--mute);font-size:.9rem}
 .route{font-weight:600;color:var(--accent)}.range{font-size:1.1rem;font-weight:700;margin-top:4px}
 .empty{color:var(--mute);font-style:italic}
+.cardpanel{grid-column:1/-1}.cardpanel h2{margin:0;font-size:1.1rem}.cardpanel img{width:100%;height:auto;border-radius:10px;display:block}

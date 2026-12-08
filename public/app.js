@@ -15,6 +15,8 @@ function render() {
     const delta = r && off ? `<small class="blue">${off > 0 ? "+" : ""}${off}</small>` : "";
     return `<div class="row"><span>${l}</span><strong>${v} ${delta}</strong></div>`;
   }).join("");
+  const cs = `assets/cards/${slug(opp)}.webp`;
+  $("#cardOpp").textContent = opp; $("#card").src = cs; $("#cardLink").href = cs;
   $("#stageNote").innerHTML = STAGE_NOTES[stage] ? `(${STAGE_NOTES[stage].replace(/([+-]\d+)/g, '<b class="blue">$1</b>')})` : "";
   $("#escape").innerHTML = r ? `<span>Opción de escape</span><b>${r[4]}</b>` : "";
   document.querySelectorAll("#roster button").forEach(b => b.classList.toggle("on", b.dataset.n === opp));

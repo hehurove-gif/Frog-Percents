@@ -4,6 +4,7 @@ Ventanas de kill de Greninja (Dtilt → Up Smash) en SSBU. Datos de Apolotion. P
 ## Estructura
 - `public/`: el sitio estático (HTML, CSS, JS e iconos). Lo sirve Cloudflare Workers como *static assets*.
 - `public/data.js`: escenarios (`DATA`), iconos (`ICONS`) y colores. Para añadir un escenario, agrega otra clave en `DATA` con filas `[personaje, sin rage, 100%, 150%, escape]`.
+- `public/assets/cards/`: fichas por oponente (`<personaje>.webp`), se muestran bajo el resultado.
 - `wrangler.jsonc`: configuración del Worker.
 
 ## Desplegar en Cloudflare
