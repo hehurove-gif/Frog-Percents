@@ -14,3 +14,16 @@ const DATA = {
 
 // Personajes con stock icon en assets/chars/<archivo>.png
 const ICONS = {"Banjo & Kazooie": "banjo-kazooie", "Bayonetta": "bayonetta", "Bowser": "bowser", "Byleth": "byleth", "Captain Falcon": "captain-falcon", "Charizard": "charizard", "Chrom": "chrom", "Cloud": "cloud", "Corrin": "corrin", "Daisy": "daisy", "Dark Pit": "dark-pit", "Dark Samus": "dark-samus", "Diddy Kong": "diddy-kong", "Donkey Kong": "donkey-kong", "Dr. Mario": "dr-mario", "Duck Hunt": "duck-hunt", "Falco": "falco", "Fox": "fox", "Ganondorf": "ganondorf", "Greninja": "greninja", "Hero": "hero", "Ice Climbers": "ice-climbers", "Ike": "ike", "Incineroar": "incineroar", "Inkling": "inkling", "Isabelle": "isabelle", "Ivysaur": "ivysaur", "Jigglypuff": "jigglypuff", "Joker": "joker", "Kazuya": "kazuya", "Ken": "ken", "King Dedede": "king-dedede", "King K. Rool": "king-k-rool", "Kirby": "kirby", "Link": "link", "Little Mac": "little-mac", "Lucario": "lucario", "Lucas": "lucas", "Lucina": "lucina", "Luigi": "luigi", "Mario": "mario", "Marth": "marth", "Mega Man": "mega-man", "Meta Knight": "meta-knight", "Mewtwo": "mewtwo", "Min Min": "min-min", "Mr. Game & Watch": "mr-game-watch", "Mythra": "mythra", "Ness": "ness", "Olimar": "olimar", "PAC-MAN": "pac-man", "Palutena": "palutena", "Peach": "peach", "Pichu": "pichu", "Pikachu": "pikachu", "Piranha Plant": "piranha-plant", "Pit": "pit", "Pyra": "pyra", "R.O.B.": "r-o-b", "Richter": "richter", "Ridley": "ridley", "Robin": "robin", "Rosalina & Luma": "rosalina-luma", "Roy": "roy", "Ryu": "ryu", "Samus": "samus", "Sephiroth": "sephiroth", "Sheik": "sheik", "Shulk": "shulk", "Simon": "simon", "Snake": "snake", "Sonic": "sonic", "Sora": "sora", "Squirtle": "squirtle", "Steve": "steve", "Terry": "terry", "Toon Link": "toon-link", "Villager": "villager", "Wario": "wario", "Wii Fit Trainer": "wii-fit-trainer", "Wolf": "wolf", "Yoshi": "yoshi", "Young Link": "young-link", "Zelda": "zelda", "Zero Suit Samus": "zero-suit-samus", "Mii Brawler": "mii-brawler", "Mii Gunner": "mii-gunner", "Mii Swordfighter": "mii-swordfighter", "Bowser Jr.": "bowser-jr"};
+
+// Datos base: Final Destination. Los demás escenarios suman un ajuste al MÍNIMO de la ventana (como monke.gg).
+// Un escenario sin entrada aquí aparece deshabilitado hasta que se conozca su ajuste.
+const BASE_STAGE = "Final Destination";
+const STAGE_OFFSETS = {
+  "Final Destination": 0,
+  "Small Battlefield": 2,
+  "Smashville": 5,
+  "Town and City": 5,
+  "Kalos Pokémon League": 5
+  // "Battlefield": ?, "Pokémon Stadium 2": ?  (pendientes)
+};
+// Imagen del escenario: assets/stages/<nombre-en-minúsculas-con-guiones>.jpg

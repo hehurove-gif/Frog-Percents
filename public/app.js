@@ -1,15 +1,19 @@
 const $ = s => document.querySelector(s);
 const RAGE = ["Sin rage", "100% rage", "150% rage"];
-let stage = "Final Destination", opp = DATA[stage][0][0];
-const rowOf = (s, n) => (DATA[s] || []).find(r => r[0] === n);
+const slug = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+let stage = BASE_STAGE, opp = DATA[BASE_STAGE][0][0];
+const rowOf = n => DATA[BASE_STAGE].find(r => r[0] === n);
 const initials = n => n.split(/[\s.&]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("");
 
 function render() {
-  const r = rowOf(stage, opp);
+  const r = rowOf(opp), off = STAGE_OFFSETS[stage] || 0;
   $("#opp").textContent = opp; $("#stageName").textContent = stage;
+  const img = $("#stageImg"); img.hidden = false; img.src = `assets/stages/${slug(stage)}.jpg`;
   $("#rows").innerHTML = RAGE.map((l, i) => {
-    const v = r ? r[i + 1].replace("-", " – ") + "%" : "—";
-    return `<div class="row"><span>${l}</span><strong>${v}</strong></div>`;
+    let v = "—";
+    if (r) { const [lo, hi] = r[i + 1].split("-").map(Number); v = `${lo + off} – ${hi}%`; }
+    const delta = r && off ? `<small class="blue">${off > 0 ? "+" : ""}${off}</small>` : "";
+    return `<div class="row"><span>${l}</span><strong>${v} ${delta}</strong></div>`;
   }).join("");
   $("#escape").innerHTML = r ? `<span>Opción de escape</span><b>${r[4]}</b>` : "";
   document.querySelectorAll("#roster button").forEach(b => b.classList.toggle("on", b.dataset.n === opp));
@@ -17,7 +21,7 @@ function render() {
 }
 
 function drawRoster(f = "") {
-  $("#roster").innerHTML = DATA[stage].filter(r => r[0].toLowerCase().includes(f.toLowerCase()))
+  $("#roster").innerHTML = DATA[BASE_STAGE].filter(r => r[0].toLowerCase().includes(f.toLowerCase()))
     .map(r => `<button data-n="${r[0]}" title="${r[0]}">${ICONS[r[0]]
       ? `<img src="assets/chars/${ICONS[r[0]]}.png" alt="" loading="lazy">`
       : `<i>${initials(r[0])}</i>`}<span>${r[0]}</span></button>`).join("");
@@ -26,8 +30,9 @@ function drawRoster(f = "") {
 $("#roster").onclick = e => { const b = e.target.closest("button"); if (b) { opp = b.dataset.n; render(); } };
 
 $("#stages").innerHTML = STAGES.map(n =>
-  `<button data-n="${n}" ${DATA[n] ? "" : "disabled title='Sin datos aún'"}>${n}</button>`).join("");
-$("#stages").onclick = e => { const b = e.target.closest("button"); if (b && !b.disabled) { stage = b.dataset.n; drawRoster($("#search").value); } };
+  `<button data-n="${n}" ${n in STAGE_OFFSETS ? "" : "disabled title='Sin datos aún'"}>${n}</button>`).join("");
+$("#stages").onclick = e => { const b = e.target.closest("button"); if (b && !b.disabled) { stage = b.dataset.n; render(); } };
+$("#stageImg").onerror = e => { e.target.hidden = true; };
 $("#search").oninput = e => drawRoster(e.target.value);
 
 function setSkin(i) {
