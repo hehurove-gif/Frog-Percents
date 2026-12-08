@@ -42,3 +42,11 @@ footer p{margin:2px}
 .escape{display:flex;justify-content:space-between;gap:10px;color:var(--mute);padding:4px 4px 0;font-size:.9rem}.escape b{color:var(--text);text-align:right}
 .stageimg{width:100%;max-height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .note{color:var(--mute);font-size:.85rem;text-align:center}
+#tabs{display:flex;gap:6px;max-width:1000px;margin:16px auto 0;padding:0 16px;flex-wrap:wrap}
+#tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sub{color:var(--mute);margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--alt);border-radius:12px;padding:12px 14px}
+.card h3{margin:0 0 4px}.card p{margin:6px 0 0;color:var(--mute);font-size:.9rem}
+.route{font-weight:600;color:var(--accent)}.range{font-size:1.1rem;font-weight:700;margin-top:4px}
+.empty{color:var(--mute);font-style:italic}

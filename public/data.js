@@ -33,3 +33,12 @@ const STAGE_NOTES = {
 };
 // OJO: estos ajustes vienen de monke.gg (datos de DK, base PS2). Reemplazar por los de Greninja cuando se tengan.
 // Imagen del escenario: assets/stages/<nombre-en-minúsculas-con-guiones>.jpg
+
+// ====== BREAD & BUTTERS ======
+// Combos fáciles de 2 piezas. Formato: { name, route, min, max, note }
+// Ejemplo: { name: "Ejemplo", route: "Move A → Move B", min: 0, max: 45, note: "Opcional" }
+const BNB = [];
+
+// ====== NEUTRAL ======
+// Formato: { title, text }
+const NEUTRAL = [];

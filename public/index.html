@@ -19,6 +19,12 @@
   </div>
 </header>
 
+<nav id="tabs">
+  <button data-v="kill" class="on">Kill percents</button>
+  <button data-v="bnb">Bread &amp; Butters</button>
+  <button data-v="neutral">Neutral</button>
+</nav>
+
 <main>
   <section class="panel">
     <label>Oponente
@@ -40,6 +46,18 @@
     <div id="escape" class="escape"></div>
   </section>
 </main>
+
+<section id="bnb" class="info" hidden>
+  <h2>Bread &amp; Butters</h2>
+  <p class="sub">Combos fáciles de 2 piezas y el rango de porcentaje donde conectan.</p>
+  <div id="bnbList" class="cards"></div>
+</section>
+
+<section id="neutral" class="info" hidden>
+  <h2>Neutral</h2>
+  <p class="sub">Herramientas y consejos básicos para el neutral de Greninja.</p>
+  <div id="neutralList" class="cards"></div>
+</section>
 
 <section id="info" class="info" hidden>
   <button id="back">← Volver</button>

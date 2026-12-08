@@ -52,8 +52,23 @@ $("#theme").onclick = () => {
   d.dataset.theme = light ? "dark" : "light"; $("#theme").textContent = light ? "☀" : "🌙";
   try { localStorage.setItem("theme", d.dataset.theme); } catch (e) {}
 };
-$("#help").onclick = () => { $("#info").hidden = false; document.querySelector("main").hidden = true; };
-$("#back").onclick = () => { $("#info").hidden = true; document.querySelector("main").hidden = false; };
+const VIEWS = { kill: "main", bnb: "#bnb", neutral: "#neutral", info: "#info" };
+function show(v) {
+  Object.entries(VIEWS).forEach(([k, sel]) => document.querySelector(sel).hidden = k !== v);
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+}
+$("#tabs").onclick = e => { if (e.target.dataset.v) show(e.target.dataset.v); };
+$("#help").onclick = () => show("info");
+$("#back").onclick = () => show("kill");
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const empty = '<p class="empty">Sin datos aún.</p>';
+$("#bnbList").innerHTML = BNB.length ? BNB.map(c => `<article class="card">
+  <h3>${esc(c.name)}</h3><div class="route">${esc(c.route)}</div>
+  ${c.min != null && c.max != null ? `<div class="range">${esc(c.min)} – ${esc(c.max)}%</div>` : ""}
+  ${c.note ? `<p>${esc(c.note)}</p>` : ""}</article>`).join("") : empty;
+$("#neutralList").innerHTML = NEUTRAL.length ? NEUTRAL.map(c => `<article class="card">
+  <h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`).join("") : empty;
 
 let sk = 0, th = "dark";
 try { sk = +localStorage.getItem("skin") || 0; th = localStorage.getItem("theme") || th; } catch (e) {}
