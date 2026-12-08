@@ -19,8 +19,21 @@ function render() {
   $("#cardOpp").textContent = opp; $("#card").src = cs; $("#cardLink").href = cs;
   $("#stageNote").innerHTML = STAGE_NOTES[stage] ? `(${STAGE_NOTES[stage].replace(/([+-]\d+)/g, '<b class="blue">$1</b>')})` : "";
   $("#escape").innerHTML = r ? `<span>Opción de escape</span><b>${r[4]}</b>` : "";
+  renderLedge();
   document.querySelectorAll("#roster button").forEach(b => b.classList.toggle("on", b.dataset.n === opp));
   document.querySelectorAll("#stages button").forEach(b => b.classList.toggle("on", b.dataset.n === stage));
+}
+
+const CROSS_TXT = { B: ["Ambos lados", "y"], F: ["Solo frente", "s"], K: ["Solo atrás", "s"], N: ["Ninguno", "n"] };
+const LEDGE_TXT = { Y: ["Sí", "y"], "Y*": ["Sí*", "y"], S: ["Sí, requiere espaciado", "s"], T: ["Sí, espaciado muy justo", "t"], C: ["Los hits de enlace pegan, el final no conecta", "t"], N: ["No", "n"] };
+function renderLedge() {
+  $("#ledgeOpp").textContent = opp;
+  const c = CROSS_TXT[CROSSUP[opp]];
+  $("#crossup").innerHTML = c ? `<span>Dash Attack hace crossup:</span><b class="tag t-${c[1]}">${c[0]}</b>` : '<span>Crossup del Dash Attack: sin datos aún.</span>';
+  const l = LEDGE[opp];
+  $("#ledge").innerHTML = l ? LEDGE_MOVES.map((m, i) => { const t = LEDGE_TXT[l[i]];
+    return `<div class="lm c-${t[1]}"><span>${m}</span><b class="tag t-${t[1]}">${t[0]}</b></div>`; }).join("") : '<p class="empty">Sin datos aún.</p>';
+  $("#ledgeKey").innerHTML = l ? '<span><i class="tag t-y">Sí</i>conecta</span><span><i class="tag t-s">Espaciado</i>requiere espaciado</span><span><i class="tag t-t">Justo</i>muy justo / el hit final no conecta</span><span><i class="tag t-n">No</i>no conecta</span><span>* técnicamente posible, según la animación del ledge hang</span>' : "";
 }
 
 function drawRoster(f = "") {
