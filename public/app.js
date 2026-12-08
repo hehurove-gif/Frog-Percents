@@ -5,10 +5,18 @@ let stage = BASE_STAGE, opp = DATA[BASE_STAGE][0][0];
 const rowOf = n => DATA[BASE_STAGE].find(r => r[0] === n);
 const initials = n => n.split(/[\s.&]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("");
 
+let lastOpp;
+function setImg(el, src) {
+  if (el.getAttribute("src") === src) return;
+  el.classList.add("loading"); el.src = src;
+}
+["#stageImg", "#card"].forEach(sel => { const el = $(sel); ["load", "error"].forEach(ev => el.addEventListener(ev, () => el.classList.remove("loading"))); });
+
 function render() {
+  document.querySelector("main").dataset.fx = opp !== lastOpp ? "1" : "0"; lastOpp = opp;
   const r = rowOf(opp), off = STAGE_OFFSETS[stage] || 0;
   $("#opp").textContent = opp; $("#stageName").textContent = stage;
-  const img = $("#stageImg"); img.hidden = false; img.src = `assets/stages/${slug(stage)}.jpg`;
+  const img = $("#stageImg"); img.hidden = false; setImg(img, `assets/stages/${slug(stage)}.jpg`);
   $("#rows").innerHTML = RAGE.map((l, i) => {
     let v = "—";
     if (r) { const [lo, hi] = r[i + 1].split("-").map(Number); v = `${lo + off} – ${hi}%`; }
@@ -16,7 +24,7 @@ function render() {
     return `<div class="row"><span>${l}</span><strong>${v} ${delta}</strong></div>`;
   }).join("");
   const cs = `assets/cards/${slug(opp)}.webp`;
-  $("#cardOpp").textContent = opp; $("#card").src = cs; $("#cardLink").href = cs;
+  $("#cardOpp").textContent = opp; setImg($("#card"), cs); $("#cardLink").href = cs;
   $("#stageNote").innerHTML = STAGE_NOTES[stage] ? `(${STAGE_NOTES[stage].replace(/([+-]\d+)/g, '<b class="blue">$1</b>')})` : "";
   $("#escape").innerHTML = r ? `<span>Opción de escape</span><b>${r[4]}</b>` : "";
   renderLedge();

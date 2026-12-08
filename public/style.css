@@ -1,4 +1,4 @@
-:root{--accent:#2f63c4;--alt:#f4e46a;--bg:#0d0f14;--card:#171a22;--line:#272c38;--text:#eef0f5;--mute:#9aa1b2}
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--accent:#2f63c4;--alt:#f4e46a;--bg:#0d0f14;--card:#171a22;--line:#272c38;--text:#eef0f5;--mute:#9aa1b2}
 :root[data-theme=light]{--bg:#f3f4f8;--card:#fff;--line:#dde0ea;--text:#14161c;--mute:#5d6475}
 *{box-sizing:border-box}
 html{padding-top:env(safe-area-inset-top,0)}
@@ -9,10 +9,9 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
 h1{margin:0;font-size:1.6rem;letter-spacing:.5px}
 .tools{display:flex;align-items:center;gap:10px}
 #skins{display:flex;gap:4px}
-#skins img{width:28px;height:28px;cursor:pointer;opacity:.55;border-radius:6px;transition:.15s}
-#skins img:hover,#skins img.on{opacity:1;transform:scale(1.15)}
+#skins img{width:28px;height:28px;cursor:pointer;opacity:.55;border-radius:6px;transition:opacity 150ms ease,transform 160ms var(--ease-out)}
+#skins img.on{opacity:1;transform:scale(1.15)}
 button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
-button:hover{border-color:var(--accent)}
 button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 main{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1000px;margin:20px auto;padding:0 16px}
 main[hidden]{display:none}
@@ -63,3 +62,35 @@ footer p{margin:2px}
 .lm.c-y{border-color:#63d297}.lm.c-s{border-color:#fbbc04}.lm.c-t{border-color:#f08a1a}.lm.c-n{border-color:#ea4335}
 .ledgekey{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--mute);font-size:.8rem}
 .ledgekey .tag{font-size:.72rem;padding:0 8px;margin-right:4px}
+
+/* ====== MOVIMIENTO (sutil) ====== */
+button{transition:transform 160ms var(--ease-out),background-color 150ms ease,border-color 150ms ease,box-shadow 150ms ease}
+button:active{transform:scale(.97)}
+.roster button:active{transform:scale(.95)}
+@media(hover:hover) and (pointer:fine){
+  button:hover{border-color:var(--accent)}
+  #skins img:hover{opacity:1;transform:scale(1.15)}
+  .roster button:hover{transform:translateY(-1px)}
+  .roster button:active{transform:scale(.95)}
+}
+body,.panel,.row,.lm,.crossup,.card,input[type=search]{transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+@keyframes fadein{from{opacity:0}}
+/* cambio de pestaña */
+main:not([hidden]),.info:not([hidden]){animation:rise 220ms var(--ease-out)}
+/* cambio de oponente: solo cuando cambia el personaje */
+main[data-fx="1"] .row,main[data-fx="1"] .crossup,main[data-fx="1"] .lm{animation:rise 220ms var(--ease-out) backwards}
+main[data-fx="1"] .row:nth-child(2),main[data-fx="1"] .lm:nth-child(2){animation-delay:35ms}
+main[data-fx="1"] .row:nth-child(3),main[data-fx="1"] .lm:nth-child(3){animation-delay:70ms}
+main[data-fx="1"] .lm:nth-child(4){animation-delay:100ms}
+main[data-fx="1"] .lm:nth-child(5){animation-delay:125ms}
+main[data-fx="1"] .lm:nth-child(6){animation-delay:150ms}
+main[data-fx="1"] .lm:nth-child(7){animation-delay:170ms}
+/* imágenes: aparecen al cargar */
+.stageimg,.cardpanel img{transition:opacity 220ms ease}
+img.loading{opacity:0}
+@media(prefers-reduced-motion:reduce){
+  main:not([hidden]),.info:not([hidden]){animation:fadein 150ms ease}
+  main[data-fx="1"] .row,main[data-fx="1"] .crossup,main[data-fx="1"] .lm{animation:fadein 150ms ease backwards;animation-delay:0ms!important}
+  button:active,.roster button:active,#skins img.on,#skins img:hover,.roster button:hover{transform:none!important}
+}
