@@ -9,6 +9,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
 h1{margin:0;font-size:1.6rem;letter-spacing:.5px}
 .tools{display:flex;align-items:center;gap:10px}
 #skins{display:flex;gap:4px}
+#lang{display:flex;gap:4px}
+#lang button{padding:6px 9px;font-size:.8rem;font-weight:700}
 #skins img{width:28px;height:28px;cursor:pointer;opacity:.55;border-radius:6px;transition:opacity 150ms ease,transform 160ms var(--ease-out)}
 #skins img.on{opacity:1;transform:scale(1.15)}
 button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
