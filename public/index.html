@@ -13,9 +13,13 @@
 <header>
   <div class="brand"><img id="logo" src="assets/stocks/greninja_0.png" alt="Greninja"><h1>frog.gg</h1></div>
   <div class="tools">
-    <div id="skins" aria-label="Color de Greninja"></div>
-    <button id="theme" title="Claro / oscuro">☀</button>
-    <button id="help" title="Ayuda">?</button>
+    <div id="skins" data-i18n-aria="skinsAria" aria-label="Color de Greninja"></div>
+    <div id="lang" role="group" data-i18n-aria="langAria" aria-label="Idioma">
+      <button data-l="es" lang="es" title="Español">ES</button>
+      <button data-l="en" lang="en" title="English">EN</button>
+    </div>
+    <button id="theme" data-i18n-title="themeTitle" title="Claro / oscuro">☀</button>
+    <button id="help" data-i18n-title="helpTitle" title="Ayuda">?</button>
   </div>
 </header>
 
@@ -27,11 +31,11 @@
 
 <main>
   <section class="panel">
-    <label>Oponente
-      <input id="search" type="search" placeholder="Buscar personaje…" autocomplete="off">
+    <label><span data-i18n="opponent">Oponente</span>
+      <input id="search" type="search" data-i18n-ph="searchPh" placeholder="Buscar personaje…" autocomplete="off">
     </label>
     <div id="roster" class="roster"></div>
-    <label>Escenario
+    <label><span data-i18n="stage">Escenario</span>
       <div id="stages" class="stages"></div>
     </label>
   </section>
@@ -47,16 +51,16 @@
   </section>
 
   <section class="panel ledgepanel">
-    <h2>Dash Attack y borde: Greninja vs <span id="ledgeOpp">—</span></h2>
+    <h2 data-i18n="ledgeTitle">Dash Attack y borde: Greninja vs <span id="ledgeOpp">—</span></h2>
     <div id="crossup" class="crossup"></div>
-    <h3>Movimientos que pegan en el ledge hang</h3>
+    <h3 data-i18n="ledgeSub">Movimientos que pegan en el ledge hang</h3>
     <div id="ledge" class="ledge"></div>
     <div id="ledgeKey" class="ledgekey"></div>
   </section>
 
   <section class="panel cardpanel">
-    <h2>Ficha: Greninja vs <span id="cardOpp">—</span></h2>
-    <a id="cardLink" href="#" target="_blank" rel="noopener" title="Abrir en grande">
+    <h2 data-i18n="cardTitle">Ficha: Greninja vs <span id="cardOpp">—</span></h2>
+    <a id="cardLink" href="#" target="_blank" rel="noopener">
       <img id="card" alt="Ficha del matchup" loading="lazy">
     </a>
   </section>
@@ -64,37 +68,39 @@
 
 <section id="bnb" class="info" hidden>
   <h2>Bread &amp; Butters</h2>
-  <p class="sub">Combos fáciles de 2 piezas y el rango de porcentaje donde conectan.</p>
+  <p class="sub" data-i18n="bnbSub">Combos fáciles de 2 piezas y el rango de porcentaje donde conectan.</p>
   <div id="bnbList" class="cards"></div>
 </section>
 
 <section id="neutral" class="info" hidden>
   <h2>Neutral</h2>
-  <p class="sub">Herramientas y consejos básicos para el neutral de Greninja.</p>
+  <p class="sub" data-i18n="neutralSub">Herramientas y consejos básicos para el neutral de Greninja.</p>
   <div id="neutralList" class="cards"></div>
 </section>
 
 <section id="info" class="info" hidden>
-  <button id="back">← Volver</button>
-  <h2>¿Qué es frog.gg?</h2>
-  <p>Herramienta para consultar a qué porcentaje Greninja puede matar a cada personaje en los escenarios legales de Super Smash Bros. Ultimate.</p>
-  <h2>¿Qué es Dtilt → Up Smash?</h2>
-  <p>El setup donde Greninja conecta Dtilt y sigue con Up Smash para matar. El rango <b>mín – máx</b> es la ventana de porcentaje en la que el Up Smash mata.</p>
-  <h2>Supuestos de los datos</h2>
-  <p>Sin stale, en Final Destination, sin DI en el Dtilt y con DI hacia afuera en el Up Smash.</p>
-  <h2>¿Cómo afecta el rage?</h2>
-  <p>El rage del propio Greninja baja el mínimo y el máximo de la ventana. Se muestran tres columnas: sin rage, 100% y 150%.</p>
-  <h2>¿Qué es lo de Dash Attack y borde?</h2>
-  <p>Para cada oponente se indica si el Dash Attack de Greninja hace crossup (ambos lados, solo frente, solo atrás o ninguno) y qué movimientos de suelo pegan a un personaje que está colgado del borde. Los colores indican si conecta sin problema, si requiere espaciado, si es muy justo o si no conecta.</p>
-  <h2>¿Qué es la opción de escape?</h2>
-  <p>La forma en que el oponente puede salir del setup (salto, air dodge, etc.).</p>
+  <button id="back" data-i18n="back">← Volver</button>
+  <h2 data-i18n="infoH1">¿Qué es frog.gg?</h2>
+  <p data-i18n="infoP1">Herramienta para consultar a qué porcentaje Greninja puede matar a cada personaje en los escenarios legales de Super Smash Bros. Ultimate.</p>
+  <h2 data-i18n="infoH2">¿Qué es Dtilt → Up Smash?</h2>
+  <p data-i18n="infoP2">El setup donde Greninja conecta Dtilt y sigue con Up Smash para matar. El rango <b>mín – máx</b> es la ventana de porcentaje en la que el Up Smash mata.</p>
+  <h2 data-i18n="infoH3">Supuestos de los datos</h2>
+  <p data-i18n="infoP3">Sin stale, en Final Destination, sin DI en el Dtilt y con DI hacia afuera en el Up Smash.</p>
+  <h2 data-i18n="infoH4">¿Cómo afecta el rage?</h2>
+  <p data-i18n="infoP4">El rage del propio Greninja baja el mínimo y el máximo de la ventana. Se muestran tres columnas: sin rage, 100% y 150%.</p>
+  <h2 data-i18n="infoH5">¿Qué es lo de Dash Attack y borde?</h2>
+  <p data-i18n="infoP5">Para cada oponente se indica si el Dash Attack de Greninja hace crossup (ambos lados, solo frente, solo atrás o ninguno) y qué movimientos de suelo pegan a un personaje que está colgado del borde. Los colores indican si conecta sin problema, si requiere espaciado, si es muy justo o si no conecta.</p>
+  <h2 data-i18n="infoH6">¿Qué es la opción de escape?</h2>
+  <p data-i18n="infoP6">La forma en que el oponente puede salir del setup (salto, air dodge, etc.).</p>
 </section>
 
 <footer>
-  <p>Proyecto sin fines de lucro, abierto y para la comunidad de SSBU.</p>
-  <p>Datos de Dtilt → Up Smash por <b>Apolotion</b>.</p>
+  <p data-i18n="footer1">Proyecto sin fines de lucro, abierto y para la comunidad de SSBU.</p>
+  <p data-i18n="footer2">Datos de Dtilt → Up Smash por <b>Apolotion</b>.</p>
+  <p data-i18n="footer3">Las tarjetas (fichas) de matchup, la información de crossup y la de ledge hang pertenecen a <b>Apolotion</b>.</p>
 </footer>
 <script src="data.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
