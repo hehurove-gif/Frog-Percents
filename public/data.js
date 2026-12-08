@@ -20,10 +20,16 @@ const ICONS = {"Banjo & Kazooie": "banjo-kazooie", "Bayonetta": "bayonetta", "Bo
 const BASE_STAGE = "Final Destination";
 const STAGE_OFFSETS = {
   "Final Destination": 0,
+  "Pokémon Stadium 2": 0,
+  "Battlefield": 8,        // plataformas laterales (+8 al mínimo)
   "Small Battlefield": 2,
   "Smashville": 5,
   "Town and City": 5,
   "Kalos Pokémon League": 5
-  // "Battlefield": ?, "Pokémon Stadium 2": ?  (pendientes)
 };
+// Notas que se muestran bajo el resultado (como en monke.gg)
+const STAGE_NOTES = {
+  "Battlefield": "plataformas laterales: +8, plataforma superior: -4"
+};
+// OJO: estos ajustes vienen de monke.gg (datos de DK, base PS2). Reemplazar por los de Greninja cuando se tengan.
 // Imagen del escenario: assets/stages/<nombre-en-minúsculas-con-guiones>.jpg
